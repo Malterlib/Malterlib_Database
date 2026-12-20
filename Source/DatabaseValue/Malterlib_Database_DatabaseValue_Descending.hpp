@@ -8,7 +8,7 @@
 namespace NMib::NDatabase
 {
 	template <typename t_CType>
-	TCDescending<t_CType>::TCDescending(t_CType &_Value)
+	TCDescending<t_CType>::TCDescending(DMibKeepsArgument t_CType &_Value)
 		: m_Value(_Value)
 	{
 	}

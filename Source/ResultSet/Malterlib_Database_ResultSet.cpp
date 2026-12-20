@@ -35,7 +35,7 @@ namespace NMib::NDatabase
 	// CResultSet::CKeyPartIterator Private Implementation
 	//
 
-	CResultSet::CKeyPartIterator::CKeyPartIterator(CResultSet const &_ResultSet, umint _iRow, umint _iKeyPart)
+	CResultSet::CKeyPartIterator::CKeyPartIterator(DMibKeepsArgument CResultSet const &_ResultSet, umint _iRow, umint _iKeyPart)
 		: mp_pResultSet(&_ResultSet)
 		, mp_iRow(_iRow)
 		, mp_nKeyParts(_ResultSet.mp_KeyPartInfos.f_GetLen())
@@ -73,7 +73,13 @@ namespace NMib::NDatabase
 	// CResultSet::CColumnValueIterator Private Implementation
 	//
 
-	CResultSet::CColumnValueIterator::CColumnValueIterator(CResultSet const &_ResultSet, umint _iRow, NContainer::TCVector<umint> const &_ColumnValueIterators, umint _iColumn)
+	CResultSet::CColumnValueIterator::CColumnValueIterator
+		(
+			DMibKeepsArgument CResultSet const &_ResultSet
+			, umint _iRow
+			, NContainer::TCVector<umint> const &_ColumnValueIterators
+			, umint _iColumn
+		)
 		: mp_pResultSet(&_ResultSet)
 		, mp_ColumnValueIterators(_ColumnValueIterators)
 		, mp_iRow(_iRow)
@@ -97,7 +103,7 @@ namespace NMib::NDatabase
 	{
 	}
 
-	CResultSet::CRowIterator::CRowIterator(CResultSet const &_ResultSet, umint _iRow)
+	CResultSet::CRowIterator::CRowIterator(DMibKeepsArgument CResultSet const &_ResultSet, umint _iRow)
 		: mp_pResultSet(&_ResultSet)
 		, mp_nRows(_ResultSet.mp_nRows)
 		, mp_iCurRow(0)

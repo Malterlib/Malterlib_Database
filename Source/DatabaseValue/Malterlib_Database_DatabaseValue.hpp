@@ -20,7 +20,7 @@
 
 namespace NMib::NDatabase
 {
-	inline CDatabaseValue::CDatabaseValue(CDatabaseValueCache const &_Value)
+	inline CDatabaseValue::CDatabaseValue(DMibKeepsArgument CDatabaseValueCache const &_Value)
 		: m_Size(_Value.f_GetLen())
 		, m_pData(_Value.f_GetArray())
 	{

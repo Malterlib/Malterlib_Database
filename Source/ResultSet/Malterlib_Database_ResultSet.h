@@ -109,7 +109,7 @@ namespace NMib::NDatabase
 		private:
 			friend struct CResultSet;
 
-			CKeyPartIterator(CResultSet const &_ResultSet, umint _iRow, umint _iKeyPart = 0);
+			CKeyPartIterator(DMibKeepsArgument CResultSet const &_ResultSet, umint _iRow, umint _iKeyPart = 0);
 
 			CResultSet const *mp_pResultSet;
 			umint mp_iRow;
@@ -140,7 +140,7 @@ namespace NMib::NDatabase
 		private:
 			friend struct CResultSet;
 
-			CColumnValueIterator(CResultSet const &_ResultSet, umint _iRow, NContainer::TCVector<umint> const &_ColumnValueIterators, umint _iCol = 0);
+			CColumnValueIterator(DMibKeepsArgument CResultSet const &_ResultSet, umint _iRow, NContainer::TCVector<umint> const &_ColumnValueIterators, umint _iCol = 0);
 
 			CResultSet const *mp_pResultSet;
 			NContainer::TCVector<umint> mp_ColumnValueIterators;
@@ -191,7 +191,7 @@ namespace NMib::NDatabase
 		private:
 			friend struct CResultSet;
 
-			CRowIterator(CResultSet const &_ResultSet, umint _iRow = 0);
+			CRowIterator(DMibKeepsArgument CResultSet const &_ResultSet, umint _iRow = 0);
 
 			CResultSet const *mp_pResultSet;
 			umint const mp_nRows; // Cached from mp_pResultSet

@@ -24,7 +24,7 @@ namespace NMib::NDatabase
 	struct CDatabaseValue
 	{
 		CDatabaseValue() = default;
-		CDatabaseValue(CDatabaseValueCache const &_Value);
+		CDatabaseValue(DMibKeepsArgument CDatabaseValueCache const &_Value);
 		CDatabaseValue(CDatabaseValueCache &_ValueCache, CDatabaseValue const &_CopyFromValue);
 
 		COrdering_Strong operator <=> (CDatabaseValue const &_Right) const noexcept;
@@ -93,7 +93,7 @@ namespace NMib::NDatabase
 	template <typename t_CType>
 	struct TCDescending
 	{
-		TCDescending(t_CType &_Value);
+		TCDescending(DMibKeepsArgument t_CType &_Value);
 
 		t_CType &m_Value;
 	};
