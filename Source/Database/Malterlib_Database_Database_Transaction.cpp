@@ -1326,12 +1326,13 @@ namespace NMib::NDatabase
 		if (nReclaimed)
 		{
 			CDatabaseValue Key, Data;
+			CTransactionID RecordID{};
 
 			pReclaimedPages += nReclaimed;
 			Result = NPrivate::fg_CursorFirst(&Cursor, &Key, &Data);
 			for (; !Result; Result = NPrivate::fg_CursorNext(&Cursor, &Key, &Data, EDatabaseCursorGet_Next))
 			{
-				CTransactionID RecordID = *(CTransactionID *)Key.m_pData;
+				RecordID = *(CTransactionID *)Key.m_pData;
 				smint nLength = (smint)(Data.m_Size / sizeof(CMdbId)) - 1;
 				CMdbId Saved;
 
