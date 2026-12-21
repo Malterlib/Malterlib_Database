@@ -102,7 +102,7 @@ namespace NMib::NDatabase
 	TCDescending<tf_CValue> fg_Descending(tf_CValue &_Value);
 
 	template <bool tf_bDescending, typename tf_CValue>
-	decltype(auto) fg_Descending(tf_CValue &&_Value);
+	decltype(auto) fg_Descending(DMibForwardsArgument tf_CValue &&_Value);
 }
 
 #include "Malterlib_Database_DatabaseValue.hpp"

@@ -14,13 +14,13 @@ namespace NMib::NDatabase
 	}
 
 	template <typename tf_CValue>
-	TCDescending<tf_CValue> fg_Descending(tf_CValue &&_Value)
+	TCDescending<tf_CValue> fg_Descending(DMibForwardsArgument tf_CValue &&_Value)
 	{
 		return TCDescending<NTraits::TCRemoveReference<tf_CValue>>(_Value);
 	}
 
 	template <bool tf_bDescending, typename tf_CValue>
-	decltype(auto) fg_Descending(tf_CValue &&_Value)
+	decltype(auto) fg_Descending(DMibForwardsArgument tf_CValue &&_Value)
 	{
 		if constexpr (tf_bDescending)
 			return (TCDescending<NTraits::TCRemoveReference<tf_CValue>>(_Value));
@@ -34,7 +34,7 @@ namespace NMib::NDatabase
 		using CType = NTraits::TCRemoveQualifiers<t_CValue>;
 
 		template <typename tf_CType>
-		static tf_CType &&fs_GetValue(tf_CType &&_Value)
+		static tf_CType &&fs_GetValue(DMibForwardsArgument tf_CType &&_Value)
 		{
 			return fg_Forward<tf_CType>(_Value);
 		}
@@ -48,7 +48,7 @@ namespace NMib::NDatabase
 		using CType = NTraits::TCRemoveQualifiers<t_CValue>;
 
 		template <typename tf_CType>
-		static decltype(auto) fs_GetValue(tf_CType &&_Value)
+		static decltype(auto) fs_GetValue(DMibForwardsArgument tf_CType &&_Value)
 		{
 			return _Value.m_Value;
 		}
