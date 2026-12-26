@@ -55,7 +55,7 @@ namespace NMib::NDatabase
 		template <typename tf_CKey, typename tf_CValue>
 		bool f_FindLowerBound(tf_CKey const &_Key, tf_CValue const &_Value);
 
-		CDatabaseValue const &f_Value() const;
+		DMibReturnsPart() CDatabaseValue const &f_Value() const;
 
 		template <typename tf_CValue>
 		auto f_Value() const;

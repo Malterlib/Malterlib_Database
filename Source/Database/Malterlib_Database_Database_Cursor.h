@@ -49,7 +49,7 @@ namespace NMib::NDatabase
 
 		operator bool () const;
 
-		CDatabaseValue const &f_Key() const;
+		DMibReturnsPart() CDatabaseValue const &f_Key() const;
 
 		bool f_First();
 		bool f_Last();
@@ -98,7 +98,7 @@ namespace NMib::NDatabase
 
 	struct CDatabaseCursor : public CDatabaseCursorCommon
 	{
-		CDatabaseValue const &f_Value() const;
+		DMibReturnsPart() CDatabaseValue const &f_Value() const;
 
 		template <typename tf_CValue>
 		auto f_Value() const;

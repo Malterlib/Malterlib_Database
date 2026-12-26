@@ -222,13 +222,13 @@ namespace NMib::NDatabase
 
 		umint f_GetNumRows() const;
 
-		CResultMetadata const *f_GetMetadata(uint32 _ID) const;
-		CResultMetadata const &f_GetKeyPartMetadata(umint _iKeyPart) const;
-		CResultMetadata const &f_GetColumnMetadata(umint _iKeyPart) const;
+		DMibReturnsPart() CResultMetadata const *f_GetMetadata(uint32 _ID) const;
+		DMibReturnsPart() CResultMetadata const &f_GetKeyPartMetadata(umint _iKeyPart) const;
+		DMibReturnsPart() CResultMetadata const &f_GetColumnMetadata(umint _iKeyPart) const;
 
-		CRowIterator f_GetRowIterator() const;
+		DMibReturnsPart() CRowIterator f_GetRowIterator() const;
 		// Returns an iterator starting at the specified row allowing for iteration over each row.
-		CRowIterator f_GetRowIterator(umint _iRow) const;
+		DMibReturnsPart() CRowIterator f_GetRowIterator(umint _iRow) const;
 
 		template <typename tf_CStream>
 		void f_Feed(tf_CStream &_Stream) const;

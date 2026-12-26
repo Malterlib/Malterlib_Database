@@ -71,7 +71,7 @@ namespace NMib::NDatabase
 			NContainer::TCSet<NStr::CStr> f_EnumDatabases();
 			CDatabaseWriteTransaction f_BeginChildTransaction();
 
-			NConcurrency::CBlockingActorCheckout const &f_Checkout() const;
+			DMibReturnsPart() NConcurrency::CBlockingActorCheckout const &f_Checkout() const;
 
 			static CTransactionWrite fs_Empty();
 
